@@ -15,6 +15,6 @@ we are considering 1:many case for future development but there are tools (like 
 
 ### How do I ask more questions ?
 
-Create a new issue or email: ldemailly at fb dot com>
+Create a new issue or email: ldemailly at fb dot com
 
 Feel free to suggest your favorite collaboration tool - Would a facebook group work for people ?

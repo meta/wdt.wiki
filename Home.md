@@ -1,4 +1,4 @@
-Welcome to the WDT wiki!
+![WDT](https://github.com/facebook/wdt/blob/master/wdt_logo.png) Welcome to the WDT wiki!
 
 * [[FAQ]]
 

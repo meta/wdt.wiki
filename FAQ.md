@@ -13,6 +13,14 @@ http://udt.sourceforge.net/ is a solution using UDP but we decided that TCP with
 bittorrent is optimized for sending to many and across peers. for fastest data transfer the time it takes to read the data is the bottleneck once the network is optimized, so hashing before sending would be more costly (for a 1:1 copy)
 we are considering 1:many case for future development but there are tools (like bittorrent) which already excel at this
 
+### I'm getting an error when running wdt
+#### Trying to use directly an ipv4 address
+You get an error like
+```
+E0729 17:08:27.555832 26484736 ClientSocket.cpp:49] Failed getaddrinfo 192.168.2.2 , 22363 : 8 : nodename nor servname provided, or not known
+```
+By default wdt prefers IPV6 and can't resolve an ipv4 address; use --ipv6=false (or --ipv4=true) to fix that. The difference is if you put --ipv6=false and you give a hostname it will try both ipv6 and ipv4 (if the host has both).
+
 ### How do I ask more questions ?
 
 Create a new issue or email: ldemailly at fb dot com

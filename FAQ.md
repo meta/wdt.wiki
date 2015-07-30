@@ -21,6 +21,8 @@ E0729 17:08:27.555832 26484736 ClientSocket.cpp:49] Failed getaddrinfo 192.168.2
 ```
 By default wdt prefers IPV6 and can't resolve an ipv4 address; use --ipv6=false (or --ipv4=true) to fix that. The difference is if you put --ipv6=false and you give a hostname it will try both ipv6 and ipv4 (if the host has both).
 
+Fixed/changed the default in 2015 07 29 build so this shouldn't be a problem anymore
+
 ### How do I ask more questions ?
 
 Create a new issue or email: ldemailly at fb dot com

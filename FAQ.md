@@ -13,6 +13,38 @@ http://udt.sourceforge.net/ is a solution using UDP but we decided that TCP with
 bittorrent is optimized for sending to many and across peers. for fastest data transfer the time it takes to read the data is the bottleneck once the network is optimized, so hashing before sending would be more costly (for a 1:1 copy)
 we are considering 1:many case for future development but there are tools (like bittorrent) which already excel at this
 
+
+### Errors/issues while building
+Make sure you looked at BUILDS.txt (and .travis.yml)
+#### Problems with svn during build on a Mac
+You might get an error with svn initially, if you get
+```
+Scanning dependencies of target gmock
+[ 20%] Creating directories for 'gmock'
+[ 23%] Performing download step (SVN checkout) for 'gmock'
+CMake Error at gmock-stamp/gmock-download.cmake:16 (message):
+  Command failed: 1
+
+   '/usr/bin/svn' 'co' 'https://googlemock.googlecode.com/svn/trunk/' '--non-interactive' 'gmock'
+
+  See also
+
+    /Users/ldemailly/wdt_eclipse/gmock/src/gmock-stamp/gmock-download-*.log
+
+
+make[2]: *** [gmock/src/gmock-stamp/gmock-download] Error 1
+make[1]: *** [CMakeFiles/gmock.dir/all] Error 2
+make: *** [all] Error 2
+
+ldemailly-mbp:wdt_eclipse ldemailly$ cat /Users/ldemailly/wdt_eclipse/gmock/src/gmock-stamp/gmock-download-err.log
+svn: E175002: Unable to connect to a repository at URL 'https://googlemock.googlecode.com/svn/trunk'
+svn: E175002: OPTIONS of 'https://googlemock.googlecode.com/svn/trunk': Server certificate verification failed: issuer is not trusted (https://googlemock.googlecode.com)
+```
+Do it interactively and accept permanently e.g
+```
+echo p | svn list https://googlemock.googlecode.com
+```
+
 ### I'm getting an error when running wdt
 #### Trying to use directly an ipv4 address
 You get an error like
@@ -22,6 +54,9 @@ E0729 17:08:27.555832 26484736 ClientSocket.cpp:49] Failed getaddrinfo 192.168.2
 By default wdt prefers IPV6 and can't resolve an ipv4 address; use --ipv6=false (or --ipv4=true) to fix that. The difference is if you put --ipv6=false and you give a hostname it will try both ipv6 and ipv4 (if the host has both).
 
 Fixed/changed the default in 2015 07 29 build so this shouldn't be a problem anymore
+
+
+
 
 ### How do I ask more questions ?
 

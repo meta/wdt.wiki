@@ -42,7 +42,8 @@ svn: E175002: OPTIONS of 'https://googlemock.googlecode.com/svn/trunk': Server c
 ```
 Do it interactively and accept permanently e.g
 ```
-echo p | svn list https://googlemock.googlecode.com
+svn list https://googlemock.googlecode.com
+# type "p" to permanently accept
 ```
 
 ### I'm getting an error when running wdt
@@ -61,5 +62,7 @@ Fixed/changed the default in 2015 07 29 build so this shouldn't be a problem any
 ### How do I ask more questions ?
 
 Create a new issue or email: ldemailly at fb dot com
+
+Or chat with us: [![Join the chat at https://gitter.im/facebook/wdt](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/facebook/wdt?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
 
 Feel free to suggest your favorite collaboration tool - Would a facebook group work for people ?

@@ -8,5 +8,7 @@ For longer questions do file a new Issue: https://github.com/facebook/wdt/issues
 
 * [[FAQ]]
 
+* [Getting Started with the command line](GettingStartedCmdLine)
+
 * Demo/example:
 ![Demo](http://i.giphy.com/xTiTnxImznDIfKdCCs.gif)

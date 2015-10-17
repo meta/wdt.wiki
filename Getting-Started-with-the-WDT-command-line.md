@@ -2,7 +2,7 @@ This short guide assumes you already [built](https://github.com/facebook/wdt/blo
 
 You can always run `wdt --help | less` to see all the options - the section below highlights the most important ones, but let's cover some simple examples first
 
-## Receiver
+### Receiver
 Start a receiver (destination for your transfer) - if you don't specify the directory it will write in the current directory
 
 ```
@@ -35,7 +35,7 @@ receiver_process = subprocess.Popen(receiver_cmd, stdout=subprocess.PIPE)
 connection_url = receiver_process.stdout.readline().strip()
 ```
 
-## Sender
+### Sender
 
 Start a matching sender (with the URL produced by the receiver) - if you don't specify a directory or patterns or manifest, it will recursively send all the files in the current directory:
 

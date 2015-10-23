@@ -15,7 +15,7 @@ I1017 14:19:57.514755 3435574 WdtBase.cpp:423] using wdt protocol version 21
 I1017 14:19:57.515416 3435574 Receiver.cpp:171] Registered 8 sockets
 I1017 14:19:57.515432 3435574 Receiver.cpp:184] Transfer id 143585550
 I1017 14:19:57.515440 3435574 wdtCmdLine.cpp:214] Starting receiver with connection url
-wdt://devbig436.prn1.facebook.com?ports=36062,36668,41666,45982,53835,55727,57051,60107&recpv=21&id=802755190
+wdt://desthost1.facebook.com?ports=36062,36668,41666,45982,53835,55727,57051,60107&recpv=21&id=802755190
 I1017 14:19:57.515494 3435574 Receiver.cpp:437] Starting (receiving) server on ports [ 43133 43137 32838 48109 53941 43812 45998 42775 ] Target dir : /tmp/dest1
 I1017 14:19:57.515511 3435574 FileCreator.cpp:283] dir already exists /
 I1017 14:19:57.515522 3435574 FileCreator.cpp:283] dir already exists /tmp/
@@ -27,7 +27,7 @@ I1017 14:19:57.516073 3435583 Receiver.cpp:390] Progress reporter updating every
 The lines starting with I (or E if there were errors) are google log on stderr - you can send those to a file if it's a bother/you don't want to track what wdt is doing using -logtostderr=false
 
 The important line is 
-`wdt://devbig436.prn1.facebook.com?ports=36062,36668,41666,45982,53835,55727,57051,60107&recpv=21&id=802755190`
+`wdt://desthost1.facebook.com?ports=36062,36668,41666,45982,53835,55727,57051,60107&recpv=21&id=802755190`
 it is the first line on stdout (can be captured/read from python for instance using:
 
 ```Python
@@ -42,15 +42,15 @@ Start a matching sender (with the URL produced by the receiver) - if you don't s
 It's important to quote/escape the url as it contains & which otherwise would be interpreted by the shell
 
 ```
-src$ wdt -directory to_send/ -connection_url "wdt://devbig436.prn1.facebook.com?ports=36062,36668,41666,45982,53835,55727,57051,60107&recpv=21&id=802755190"
+src$ wdt -directory to_send/ -connection_url "wdt://desthost1.facebook.com?ports=36062,36668,41666,45982,53835,55727,57051,60107&recpv=21&id=802755190"
 
 I1017 14:40:08.939339 308838 WdtFlags.cpp:64] Running WDT 1.21.1510050 p 21
-I1017 14:40:08.939723 308838 wdtCmdLine.cpp:189] Input url: wdt://devbig436.prn1.facebook.com?ports=36062,36668,41666,45982,53835,55727,57051,60107&recpv=21&id=802755190
+I1017 14:40:08.939723 308838 wdtCmdLine.cpp:189] Input url: wdt://desthost1.facebook.com?ports=36062,36668,41666,45982,53835,55727,57051,60107&recpv=21&id=802755190
 I1017 14:40:08.939770 308838 Sender.cpp:230] WDT Sender 1.21.1510050 p 21
 I1017 14:40:08.939785 308838 DirectorySourceQueue.cpp:126] Root dir now to_send/
 I1017 14:40:08.939795 308838 WdtBase.cpp:423] using wdt protocol version 21
-I1017 14:40:08.939818 308838 wdtCmdLine.cpp:246] Starting sender with details wdt://devbig436.prn1.facebook.com?ports=36062,36668,41666,45982,53835,55727,57051,60107&protocol=16&dir=to_send/&recpv=21&id=802755190
-I1017 14:40:08.939842 308838 Sender.cpp:450] Client (sending) to devbig436.prn1.facebook.com, Using ports [ 36062 36668 41666 45982 53835 55727 57051 60107 ]
+I1017 14:40:08.939818 308838 wdtCmdLine.cpp:246] Starting sender with details wdt://desthost1.facebook.com?ports=36062,36668,41666,45982,53835,55727,57051,60107&protocol=16&dir=to_send/&recpv=21&id=802755190
+I1017 14:40:08.939842 308838 Sender.cpp:450] Client (sending) to desthost1.facebook.com, Using ports [ 36062 36668 41666 45982 53835 55727 57051 60107 ]
 I1017 14:40:08.939894 308838 WdtBase.cpp:438] Throttling not enabled
 I1017 14:40:08.940990 308839 DirectorySourceQueue.cpp:231] Exploring root dir to_send/ include_pattern :  exclude_pattern :  prune_dir_pattern :
 I1017 14:40:08.942677 308839 DirectorySourceQueue.cpp:379] Number of files explored: 2, errors: false

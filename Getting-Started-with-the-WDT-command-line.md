@@ -42,7 +42,7 @@ Start a matching sender (with the URL produced by the receiver) - if you don't s
 It's important to quote/escape the url as it contains & which otherwise would be interpreted by the shell
 
 ```
-src$ wdt -directory to_send/ -connect_url "wdt://devbig436.prn1.facebook.com?ports=36062,36668,41666,45982,53835,55727,57051,60107&recpv=21&id=802755190"
+src$ wdt -directory to_send/ -connection_url "wdt://devbig436.prn1.facebook.com?ports=36062,36668,41666,45982,53835,55727,57051,60107&recpv=21&id=802755190"
 
 I1017 14:40:08.939339 308838 WdtFlags.cpp:64] Running WDT 1.21.1510050 p 21
 I1017 14:40:08.939723 308838 wdtCmdLine.cpp:189] Input url: wdt://devbig436.prn1.facebook.com?ports=36062,36668,41666,45982,53835,55727,57051,60107&recpv=21&id=802755190

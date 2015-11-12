@@ -1,4 +1,4 @@
-<img src="https://github.com/facebook/wdt/blob/master/wdt_logo.png" height=120 width=120 alt="WDT"/>
+<img src="https://github.com/facebook/wdt/blob/master/build/wdt_logo.png" height=120 width=120 alt="WDT"/>
 
 Welcome to the WDT wiki!
 
@@ -8,7 +8,7 @@ For longer questions do file a new Issue: https://github.com/facebook/wdt/issues
 
 * [[FAQ]]
 
-* [Getting Started with the command line](GettingStartedCmdLine)
+* [Getting Started with the command line](Getting-Started-with-the-WDT-command-line)
 
 * Demo/example:
 ![Demo](http://i.giphy.com/xTiTnxImznDIfKdCCs.gif)

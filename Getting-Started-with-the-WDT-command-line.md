@@ -131,8 +131,9 @@ Extracted from --help, here are some of the most important options:
 * **-odirect_reads** (Wdt can read files in O_DIRECT mode, set this flag to true
       to make sender read all files in O_DIRECT) type: bool default: false
 
-* **-open_files_during_discovery** (If true, files are opened when they are
-      discovered) type: bool default: false
+* **-open_files_during_discovery** (If >0 up to that many files are opened when
+      they are discovered.0 for none. -1 for trying to open all the files
+      during discovery) type: int32 _default: 0_
 
 * **-overwrite** (Allow the receiver to overwrite existing files) type: bool
       default: false
@@ -161,6 +162,10 @@ Extracted from --help, here are some of the most important options:
       host) type: string default: ""
 
 * **-directory** (Source/Destination directory) type: string _default: "."_
+
+* **-encryption_type** (Encryption type to use. WDT currently only supports
+      aes128ctr and aes128ofb. A value of none disables encryption)
+      type: string _default: "aes128ctr"_
 
 * **-manifest** (If specified, then we will read a list of files and optional
       sizes from this file, use - for stdin) type: string _default: ""_

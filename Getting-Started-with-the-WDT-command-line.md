@@ -12,6 +12,8 @@ ssh dsthost wdt -directory destdir | wdt -directory srcdir -
 # Or from dst host:
 wdt -directory destdir | ssh srchost wdt -directory srcdir -
 ```
+When a sender is started with - as the argument it will read the connection url from stdin (which the receiver produces). It's a safe way to transmit the encryption key such as it doesn't show up when doing "ps" for instance.
+
 
 ### Separately/step by step
 

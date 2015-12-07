@@ -2,7 +2,22 @@ This short guide assumes you already [built](https://github.com/facebook/wdt/blo
 
 You can always run `wdt --help | less` to see all the options - the section below highlights the most important ones, but let's cover some simple examples first
 
-### Receiver
+### Everything in 1 command:
+To securely start receiver and sender and transmit the encryption key and use the new encryption feature (on by default) and the command line:
+```
+# For a third host:
+ssh dsthost wdt -directory destdir | ssh srchost wdt -directory srcdir -
+# Or from src host:
+ssh dsthost wdt -directory destdir | wdt -directory srcdir -
+# Or from dst host:
+wdt -directory destdir | ssh srchost wdt -directory srcdir -
+```
+
+### Separately/step by step
+
+Instead of the URL you can use --transfer_id=none --encryption_type=none
+
+#### Receiver
 Start a receiver (destination for your transfer) - if you don't specify the directory it will write in the current directory
 
 ```
@@ -35,7 +50,7 @@ receiver_process = subprocess.Popen(receiver_cmd, stdout=subprocess.PIPE)
 connection_url = receiver_process.stdout.readline().strip()
 ```
 
-### Sender
+#### Sender
 
 Start a matching sender (with the URL produced by the receiver) - if you don't specify a directory or patterns or manifest, it will recursively send all the files in the current directory:
 
@@ -77,7 +92,7 @@ I1017 14:40:20.820672 308838 Sender.cpp:422] Total sender time = 11.8677 seconds
 Total sender throughput = 64.2082 Mbytes/sec (64.2226 Mbytes/sec pure transfer rate)
 ```
 
-If you would rather not use the url (and transfer it from the receiver to the sender, using ssh or thrift or some other rpc mechanism), you can set the `transfer_id` yourself on both side as well as the ports (default ports are 22356-22363 - ie from start_port to start_port+num_ports-1) and use -destination instead of -connection_url on the sender side.
+**If you would rather not use the url** (and transfer it from the receiver to the sender, using ssh or thrift or some other rpc mechanism), you can set the `transfer_id` yourself on both side as well as the ports (default ports are 22356-22363 - ie from start_port to start_port+num_ports-1) and use -destination flag instead of the "-" argument or -connection_url on the sender side. You probably will need to disable encryption as well using --encryption_type=none
 
 
 The receiver logs look like this:
@@ -156,7 +171,7 @@ Extracted from --help, here are some of the most important options:
       abort.) type: int32 default: 0
 
 * **-connection_url** (Provide the connection string to connect to receiver
-      (incl. transfer_id and other parameters)) type: string default: ""
+      (incl. transfer_id and other parameters, preferably use the new "-" argument instead)) type: string default: ""
 
 * **-destination** (empty is server (destination) mode, non empty is destination
       host) type: string default: ""
@@ -168,7 +183,10 @@ Extracted from --help, here are some of the most important options:
       type: string _default: "aes128ctr"_
 
 * **-manifest** (If specified, then we will read a list of files and optional
-      sizes from this file, use - for stdin) type: string _default: ""_
+      sizes from this file, use - for stdin) - if you need to use this and the
+      "-" argument to read the url together, do use "-fork" so the sender
+      doesn't wait for the receiver to end before being to read the file info from
+      stdin after the url. see the wdt_stdin_test.sh for example. type: string _default: ""_
 
 * **-recovery_id** (Recovery-id to use for download resumption) type: string
       _default: ""_

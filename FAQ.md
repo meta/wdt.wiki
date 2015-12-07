@@ -46,7 +46,24 @@ svn list https://googlemock.googlecode.com
 # type "p" to permanently accept
 ```
 
-### I'm getting an error when running wdt
+### I'm getting an error when running wdt command line
+
+#### Transfer fails with ID_MISMATCH or ENCRYPTION error
+
+You get errors like
+```
+E1207 21:16:40.445510 26999 wdtCmdLine.cpp:282] Returning with code 12 ID_MISMATCH
+```
+
+Short version: you should try to use the connection URL emitted by the receiver side for the sender side to connect to.
+
+But if you want to not use the url, then you need to specify a -transfer_id - for instance:
+```
+wdt --destination desthost --transfer_id=none --encryption_type=none
+```
+
+Long version: see https://github.com/facebook/wdt/wiki/Getting-Started-with-the-WDT-command-line
+
 #### Trying to use directly an ipv4 address
 You get an error like
 ```

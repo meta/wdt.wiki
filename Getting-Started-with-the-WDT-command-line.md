@@ -15,6 +15,8 @@ wdt -directory destdir | ssh srchost wdt -directory srcdir -
 When a sender is started with - as the argument it will read the connection url from stdin (which the receiver produces). It's a safe way to transmit the encryption key such as it doesn't show up when doing "ps" for instance.
 
 
+This assumes that when running on the destination (dst) host, when the receiver code calls  gethostname() it will return a usable hostname that the sender on the source (src) host can resolve to connect to the receiver. If that's not the case the hostname should be set in the url to the working, reachable IP of the receiver. (see #123)
+
 ### Separately/step by step
 
 Instead of the URL you can use --transfer_id=none --encryption_type=none

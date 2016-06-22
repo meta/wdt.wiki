@@ -11,11 +11,14 @@ ssh dsthost wdt -directory destdir | ssh srchost wdt -directory srcdir -
 ssh dsthost wdt -directory destdir | wdt -directory srcdir -
 # Or from dst host:
 wdt -directory destdir | ssh srchost wdt -directory srcdir -
+# if the hostname of the receiver (dst) isn't resolvable on the sender,
+# set the ip where the dst is reachable directly - e.g.
+wdt -hostname fe80::202:c9ff:fe51:dd50 -directory destdir | ssh srchost wdt -directory srcdir -
 ```
 When a sender is started with - as the argument it will read the connection url from stdin (which the receiver produces). It's a safe way to transmit the encryption key such as it doesn't show up when doing "ps" for instance.
 
 
-This assumes that when running on the destination (dst) host, when the receiver code calls  gethostname() it will return a usable hostname that the sender on the source (src) host can resolve to connect to the receiver. If that's not the case the hostname should be set in the url to the working, reachable IP of the receiver. (see #123)
+The first 3 examples assume that when running on the destination (dst) host, when the receiver code calls  gethostname() it will return a usable hostname that the sender on the source (src) host can resolve to connect to the receiver. If that's not the case the hostname should be set in the url to the working, reachable IP of the receiver. This can be done using the new -hostname option to override the default behavior by setting it in the WdtTransferRequest.
 
 ### Separately/step by step
 

@@ -11,4 +11,9 @@ For longer questions do file a new Issue: https://github.com/facebook/wdt/issues
 * [Getting Started with the command line](Getting-Started-with-the-WDT-command-line)
 
 * Demo/example:
+
 ![Demo](http://i.giphy.com/xTiTnxImznDIfKdCCs.gif)
+
+* Short Presentation: [https://youtu.be/WSjvNPgrGRE](https://youtu.be/WSjvNPgrGRE)
+
+[![Click for Video](http://img.youtube.com/vi/WSjvNPgrGRE/0.jpg)](http://www.youtube.com/watch?v=WSjvNPgrGRE "Video Title")

@@ -1,4 +1,4 @@
-This short guide assumes you already [built](https://github.com/facebook/wdt/blob/master/build/BUILD.md) and installed the software and have "wdt" the command line in your prompt.
+This short guide assumes you already [built](https://github.com/facebook/wdt/blob/master/build/BUILD.md) and installed the software and have "wdt" the command line in your prompt on both the source and destination machines.
 
 You can always run `wdt --help | less` to see all the options - the section below highlights the most important ones, but let's cover some simple examples first
 
